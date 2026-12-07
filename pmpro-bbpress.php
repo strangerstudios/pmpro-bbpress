@@ -294,7 +294,7 @@ function pmprobb_pre_get_posts($query) {
 		return $query;
 	}
 
-	// Don't filter bbPress form handlers, cron, or WP-CLI, which save forum meta shared by all users.
+	// Don't filter bbPress form handlers, cron, or WP-CLI. They act on all forums, not as a front-end visitor.
 	if ( doing_action( 'bbp_post_request' ) || doing_action( 'bbp_get_request' ) || wp_doing_cron() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
 		return $query;
 	}

@@ -34,6 +34,25 @@ function pmprobb_admin_menu() {
 add_action( 'admin_menu', 'pmprobb_admin_menu', 20 );
 
 /**
+ * Add a link to the plugin action links.
+ *
+ * @since TBD
+ *
+ * @param array $links The existing plugin action links.
+ * @return array The updated plugin action links.
+ */
+function pmprobb_plugin_action_links( $links ) {
+	if ( defined( 'PMPRO_VERSION' ) && current_user_can( 'manage_options' ) ) {
+		$new_links = array(
+			'<a href="' . esc_url( admin_url( 'admin.php?page=pmpro-bbpress' ) ) . '">' . esc_html__( 'Settings', 'pmpro-bbpress' ) . '</a>',
+		);
+		$links = array_merge( $new_links, $links );
+	}
+	return $links;
+}
+add_filter( 'plugin_action_links_' . plugin_basename( PMPROBB_DIR . '/pmpro-bbpress.php' ), 'pmprobb_plugin_action_links' );
+
+/**
  * Get all forums ordered hierarchically (parents followed by their children),
  * each annotated with a pmprobb_depth property for indentation.
  *
